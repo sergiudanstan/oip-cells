@@ -1,10 +1,5 @@
 # Dual-SCARA parallel transfer cell in Open Industry Project
 
-[![CI](https://github.com/sergiudanstan/scara-cell-oip/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/scara-cell-oip/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/sergiudanstan/scara-cell-oip/actions/workflows/codeql.yml/badge.svg)](https://github.com/sergiudanstan/scara-cell-oip/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/scara-cell-oip/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/scara-cell-oip)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-
 Two floor-pedestal 4-axis SCARA robots (600 mm reach, 6 kg class) transfer 3 kg cartons in parallel from a two-station
 infeed line to a shared outfeed conveyor. The cell is built in [Open Industry Project](https://openindustryproject.org)
 (OIP), a free, MIT-licensed browser simulator with Jolt physics and a built-in IEC 61131-3 PLC. The SCARA is a custom
@@ -13,20 +8,21 @@ two independent handshakes.
 
 ![The Dual-SCARA cell running in the OIP editor](docs/cell.png)
 
-It is the sister of [duopod-cell-oip](https://github.com/sergiudanstan/duopod-cell-oip) and
-[delta-cell-oip](https://github.com/sergiudanstan/delta-cell-oip), redesigned for dual-robot parallel picking with
+It is the sister of [DuoPod cell](../duopod/) and
+[oip-cells](https://github.com/sergiudanstan/oip-cells), redesigned for dual-robot parallel picking with
 pass-through station routing and outfeed merge protection.
 
 ## Open it
 
-- **Live:** [sergiudanstan.github.io/scara-cell-oip](https://sergiudanstan.github.io/scara-cell-oip/). The OIP editor
+- **Live:** [sergiudanstan.github.io/oip-cells/scara](https://sergiudanstan.github.io/oip-cells/scara/). The OIP editor
   opens with the Dual-SCARA cell loaded and already running. Stop, E-STOP, START, edit the PLC program or run the
-  project tests right there. Built by `tools/build_site.sh` and served from the `gh-pages` branch.
+  project tests right there. Built by `tools/build_site.sh` and deployed by the Pages workflow.
 - **In the official app:** go to [openindustryproject.org/app](https://openindustryproject.org/app), choose **Import Project**
   and pick [`dist/scara-cell.scene.json`](dist/scara-cell.scene.json). Press Play, then the green START button on the
   operator panel.
-- **As a project folder:** this repository *is* the OIP project folder (`project.json`, `scene.json`, `plc/`, `parts/`,
-  `tests/`). The OIP desktop app opens it directly.
+- **As a project folder:** run `zsh tools/stage.sh scara` at the repository root. It writes `_build/projects/scara`, this
+  folder plus the shared OIP parts, which is an OIP project folder (`project.json`, `scene.json`, `plc/`, `parts/`,
+  `tests/`) the OIP desktop app opens directly.
 
 ## What is in the cell
 
@@ -90,7 +86,7 @@ Run from a checkout of OIP:
 
 ```sh
 cd open-industry-project
-P=/path/to/scara-cell-oip
+P=/path/to/oip-cells/_build/projects/scara   # made by: zsh tools/stage.sh scara
 npm run check-part -- $P/parts/scara.transfer-robot
 npm run validate-project -- $P --strict
 npm run check-st -- $P/plc
@@ -109,33 +105,15 @@ node $P/tools/check_kin.mjs      # 4-DOF SCARA kinematics closure and joint rang
 | `tools/check_kin.mjs` | verify 0.000 nm forward/inverse closure and J1/J2 joint margins across 3012 poses |
 | `tools/build_scene.sh` | lay out the dual-SCARA cell with OIP's `add-part`, bind `plc/` and `tests/` |
 | `tools/scene_file.mjs` | write `dist/scara-cell.scene.json`, the single-file scene for Import Project |
-| `tools/build_site.sh` | build the GitHub Pages site (`_build/site`) with auto-load of the cell |
+| `tools/build_site.sh <cell> <out>` (repo root) | build the cell's Pages site with auto-load of the cell |
 
 ## Development
 
-CI (`.github/workflows/ci.yml`) runs on every push and pull request, against the pinned OIP commit
-[`7ed2b7d`](https://github.com/Open-Industry-Project/Open-Industry-Project/commit/7ed2b7dbf01835365ba3432bbdd84d933a843dde):
-
-1. **OIP project checks and tests**: `check-part`, `validate-project --strict`, `check-st`, `check-wiring --strict`,
-   `check-layout`, `tools/check_kin.mjs`, the three project tests, and `tools/perturb.sh` (the tests must fail on mutated programs).
-2. **Published site smoke test**: builds the GitHub Pages site with `tools/build_site.sh`, opens it in headless Chrome
-   (`tests/site-smoke.mjs`) and fails unless the cell loads, the PLC runs and the robot picks a carton, with no page
-   error or failed request.
-3. **Security audit**: `pip-audit` on the hash-pinned CI toolchain, `npm audit` on the test tooling, and `zizmor` on
-   the workflows. CodeQL and OpenSSF Scorecard run as their own workflows.
-
-To run the site test locally (needs Google Chrome; set `PW_CHANNEL=chromium` for Playwright's Chromium):
-
-```sh
-npm ci --ignore-scripts
-OIP=/path/to/open-industry-project tools/build_site.sh _build/site
-node tests/site-smoke.mjs _build/site
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).
+CI, the Pages deployment and the contribution rules are shared by all cells, see the [repository README](../../README.md),
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [SECURITY.md](../../SECURITY.md).
 
 ## Licences and disclaimer
 
 - `parts/oip.*` are copies of OIP built-in parts, MIT © Automation Standard LLC and Contributors, see
-  [`parts/LICENSE-OIP`](parts/LICENSE-OIP).
+  [`shared/parts/LICENSE-OIP`](../../shared/parts/LICENSE-OIP).
 - The SCARA robot model is our own procedural model. No vendor CAD is used.

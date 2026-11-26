@@ -1,0 +1,14 @@
+{
+  "name": "oip-cells",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open Industry Project cells: delta, Dual-SCARA and DuoPod carton transfer",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test:site": "node tests/site-smoke.mjs _build/site"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

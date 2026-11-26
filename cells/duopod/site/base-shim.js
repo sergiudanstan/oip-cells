@@ -1,7 +1,7 @@
 // OIP asks for its shipped files at root paths (/models/..., /textures/..., /part-assets/...). On GitHub Pages the app
-// lives under /duopod-cell-oip/, so prefix those requests. Loaded before the app; changes nothing else.
+// lives under /oip-cells/duopod/, so prefix those requests. Loaded before the app; changes nothing else.
 (() => {
-  const BASE = '/duopod-cell-oip/'
+  const BASE = '/oip-cells/duopod/'
   const ROOTS = /^\/((models|thumbnails|textures|part-assets|fonts|icons)\/|[\w.-]+\.(svg|png|ico|webmanifest)$)/
   const fix = (u) => {
     if (typeof u !== 'string') return u

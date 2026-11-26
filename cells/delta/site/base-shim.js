@@ -1,7 +1,7 @@
 // OIP asks for its shipped files at root paths (/models/..., /textures/..., /part-assets/...). On GitHub Pages the app
-// lives under /delta-cell-oip/, so prefix those requests. Loaded before the app; changes nothing else.
+// lives under /oip-cells/delta/, so prefix those requests. Loaded before the app; changes nothing else.
 (() => {
-  const BASE = '/delta-cell-oip/'
+  const BASE = '/oip-cells/delta/'
   const ROOTS = /^\/((models|thumbnails|textures|part-assets|fonts|icons)\/|[\w.-]+\.(svg|png|ico|webmanifest)$)/
   const fix = (u) => {
     if (typeof u !== 'string') return u
