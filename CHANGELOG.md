@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-24
+
+### Changed
+- Professional landing README with clickable screenshots of all three cells and a test/deployment overview.
+- Updated pinned GitHub Actions setup-node to 7.2.0 and upload-pages-artifact to 5.0.1.
+- Updated the browser smoke-test dependency playwright-core to 1.66.1.
+
+### Verification
+- Each dependency update passed its GitHub OIP cell matrix, browser smoke, security audit and CodeQL checks.
+- No robot model, PLC program or physical hardware behavior was changed by this patch.
+
 ## [0.1.0] - 2026-11-26
 
 First release of the combined repository. It replaces `delta-cell-oip`, `scara-cell-oip` and `duopod-cell-oip` (each

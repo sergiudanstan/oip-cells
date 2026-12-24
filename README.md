@@ -1,4 +1,12 @@
-# OIP cells
+<div align="center">
+
+# OIP Cells
+
+**Three interactive industrial robot cells, with reproducible PLC and browser simulation tests.**
+
+[Live demo gallery](https://sergiudanstan.github.io/oip-cells/) · [Releases](https://github.com/sergiudanstan/oip-cells/releases) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+</div>
 
 [![CI](https://github.com/sergiudanstan/oip-cells/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/oip-cells/actions/workflows/ci.yml)
 [![Pages](https://github.com/sergiudanstan/oip-cells/actions/workflows/pages.yml/badge.svg)](https://github.com/sergiudanstan/oip-cells/actions/workflows/pages.yml)
@@ -18,6 +26,29 @@ is kept under `cells/<cell>/`.
 | [`cells/duopod`](cells/duopod/README.md) | [/oip-cells/duopod/](https://sergiudanstan.github.io/oip-cells/duopod/) | ceiling-mounted 2-axis parallel robot |
 
 Index page: [sergiudanstan.github.io/oip-cells](https://sergiudanstan.github.io/oip-cells/).
+
+## Cell gallery
+
+| Delta | Dual SCARA | DuoPod |
+|:---:|:---:|:---:|
+| [![Delta cell](cells/delta/docs/cell.png)](https://sergiudanstan.github.io/oip-cells/delta/) | [![Dual-SCARA cell](cells/scara/docs/cell.png)](https://sergiudanstan.github.io/oip-cells/scara/) | [![DuoPod cell](cells/duopod/docs/cell.png)](https://sergiudanstan.github.io/oip-cells/duopod/) |
+| [Open simulation](https://sergiudanstan.github.io/oip-cells/delta/) | [Open simulation](https://sergiudanstan.github.io/oip-cells/scara/) | [Open simulation](https://sergiudanstan.github.io/oip-cells/duopod/) |
+
+## Architecture and verification
+
+```mermaid
+flowchart LR
+   P["Cell manifest and scene"] --> STAGE["Staged project"]
+   PLC["IEC 61131-3 ST"] --> STAGE
+   PART["Shared OIP parts and robot models"] --> STAGE
+   STAGE --> SIM["OIP simulation"]
+   STAGE --> T["Headless project checks"]
+   T --> M["PLC mutation tests"]
+   SIM --> B["Browser smoke test"]
+   B --> WEB["Published cell gallery"]
+```
+
+All cells are digital demonstrations. Their simulation results are not a physical robot validation or a safety certification.
 
 ## Layout
 
